@@ -2,7 +2,7 @@
 
 **一个极简个人网站，自带轻量级 Markdown CMS。** 管理网站内容就像管理一个文件夹。把文章和项目写成 Markdown 文件，放进 [`content/`](content/)，保存后就能在本地预览。用 Git 发布，无需数据库或单独的管理后台。
 
-[English](README.md) · [字段与写作指南](docs/writing.md) · [AI 配置说明](AGENTS.md) · [MIT 许可](LICENSE)
+[English](README.md) · [字段与写作指南](docs/writing.md) · [建站清单](docs/setup.md) · [MIT 许可](LICENSE)
 
 ![Paper Trail 示例首页，包含插画头像、文章和项目预览](docs/home.png)
 
@@ -39,9 +39,7 @@ npm run dev
 
 把头像放到 `public/images/`，例如 `profile.avatar` 填 `/images/me.webp`。邮箱留空时只显示示例说明。默认提供 `/rss`，填写 `site.newsletter` 后首页订阅按钮会跳到自己的订阅页。
 
-想让 AI 帮你搭建，可以在自己的仓库中发送这段话。
-
-> 请先读 AGENTS.md 和 docs/writing.md，帮我搭建个人网站。一次性询问缺少的公开资料，以及如何处理示例内容。保留四个导航和极简风格，把文章和项目写进 content/。完成后运行检查和生产构建，给我本地预览链接，等我确认后再发布。
+第一次建站，可以按[建站清单](docs/setup.md)准备个人资料、替换示例并检查上线效果。
 
 ## 一个文件夹管理内容
 
@@ -63,7 +61,7 @@ npm run dev
 
 ### 写第一篇文章
 
-文件开头两个 `---` 之间的六行告诉网站这篇文章叫什么、何时发布、放在哪个分类。下面是正文。例如新建 `content/posts/窗边的光.md`，写入以下内容。
+文件开头两个 `---` 之间的前六个字段必填，`tags` 可选。第二个 `---` 之后是正文。例如新建 `content/posts/窗边的光.md`，写入以下内容。
 
 ```md
 ---

@@ -2,7 +2,7 @@
 
 **A minimalist personal website with a lightweight Markdown CMS.** Your posts and projects live in one folder, [`content/`](content/). Write a Markdown file in any text editor, save it and preview the page. Publish with Git. No database or separate admin panel required.
 
-[中文说明](README.zh-CN.md) · [Writing guide](docs/writing.md) · [AI setup](AGENTS.md) · [MIT](LICENSE)
+[中文说明](README.zh-CN.md) · [Writing guide](docs/writing.md) · [Setup checklist](docs/setup.md) · [MIT](LICENSE)
 
 ![Paper Trail demo with an illustrated portrait, a journal entry and a pocket map](docs/home.png)
 
@@ -43,9 +43,7 @@ Put a square portrait in `public/images/` and use a path like `/images/me.webp`.
 
 Replace the four linked example notes together, or remove their cross-links before deleting one. Remove unused demo images when done. Keep the templates. Supply any category as plain text in a note, including non-English names.
 
-**Setting up with an AI assistant?** Paste this into a chat opened in your new repository.
-
-> Read AGENTS.md and docs/writing.md. Help me personalize this site. Ask for missing public details and what to do with the demo in one message. Keep the four navigation links and minimalist layout. Put my posts and projects in content/. Run the checks and production build, then give me a local preview link. Wait for my approval before publishing.
+Use the [setup checklist](docs/setup.md) to gather your profile, replace the demo and check the site before going live.
 
 ## Write in one folder
 
@@ -65,7 +63,7 @@ Any text editor works. We recommend [Obsidian](https://obsidian.md/) because you
 
 ### Try your first post
 
-Save this as `content/posts/Window Light.md`. The six lines between the two `---` markers describe the page. Everything below them is the article.
+Save this as `content/posts/Window Light.md`. The first six fields between the `---` markers are required. The `tags` field is optional. Everything below them is the article.
 
 ```md
 ---
