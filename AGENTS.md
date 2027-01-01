@@ -1,4 +1,4 @@
-# Personalizing Inkfold
+# Setting up a personal website
 
 When the owner asks to turn this template into a personal site, read the existing configuration and notes first. Ask only for missing details, together in one message and in the owner's language.
 

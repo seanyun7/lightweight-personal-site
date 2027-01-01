@@ -1,4 +1,4 @@
-# Writing in Inkfold
+# Writing posts and publishing projects
 
 [Home](../README.md) · [中文说明](../README.zh-CN.md) · [Example post](../obsidian/posts/The%20long%20way%20home.md) · [Example project](../obsidian/projects/River%20Fold.md)
 

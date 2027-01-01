@@ -1,19 +1,19 @@
-# Inkfold
+# Lightweight Personal Site
 
-**A minimalist personal website you publish from Obsidian.** Write a note, add a few lines of YAML and push to Git. Your portfolio and journal share one folder of plain Markdown.
+**Write in Obsidian. Publish your personal website with Git.** A minimalist homepage, journal and project portfolio powered by a local folder of Markdown files. No database or hosted CMS required.
 
 [中文说明](README.zh-CN.md) · [Writing guide](docs/writing.md) · [AI setup](AGENTS.md) · [MIT](LICENSE)
 
 ![Paper Trail demo with an illustrated portrait, a journal entry and a pocket map](docs/home.png)
 
-## Why Inkfold?
+## What makes it lightweight?
 
 - **A quiet page for two kinds of work.** Home puts essays and projects in a single timeline. Posts uses a reading list. Projects gives images more room. All four pages share typography, spacing and keyboard navigation.
 - **The vault is the CMS.** A hosted CMS usually adds accounts, a content API and a second place to maintain your writing. Here the files you edit are the source. There is no database, dashboard, API key or Obsidian plugin to run.
 - **One edit updates the whole site.** Change a category in a note and its archive filter changes too. The same metadata powers search, related reading, recent updates, RSS and the sitemap. A note can link directly to a heading in another note.
 - **A reviewable publishing history.** Git records the words and images that changed. The build checks slugs, links, dates and assets before rendering. Revert a commit to restore an earlier edition.
 
-Inkfold suits one author or a small team comfortable with Git. It uses Next.js, React and TypeScript. Article pages are prebuilt. Search and filtered archives run on a Next.js server. Use a Next.js host for the full site.
+This setup suits one author or a small team comfortable with Git. It uses Next.js, React and TypeScript. Article pages are prebuilt. Search and filtered archives run on a Next.js server. Use a Next.js host for the full site.
 
 ## Start your own site
 
@@ -45,7 +45,7 @@ Replace the four linked example notes together, or remove their cross-links befo
 
 **Setting up with an AI assistant?** Paste this into a chat opened in your new repository.
 
-> Read AGENTS.md and help me personalize Inkfold. Ask me for the missing public details in one message. Keep the four navigation links and the minimalist layout. Let me preview the result before publishing.
+> Read AGENTS.md and help me set up my personal website. Ask me for the missing public details in one message. Keep the four navigation links and the minimalist layout. Let me preview the result before publishing.
 
 ## From Obsidian to a live page
 
