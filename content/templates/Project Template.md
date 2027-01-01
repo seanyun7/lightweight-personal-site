@@ -4,7 +4,6 @@ title: ""
 slug: ""
 summary: ""
 publishedAt:
-updatedAt: {{date}}
 category: "Design"
 tags: []
 coverImage: ""

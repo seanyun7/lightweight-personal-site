@@ -4,7 +4,6 @@ title: ""
 slug: ""
 summary: ""
 publishedAt:
-updatedAt: {{date}}
 project: ""
 section: "Process"
 order: 1

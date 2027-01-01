@@ -1,12 +1,14 @@
 # Writing posts and publishing projects
 
-[Home](../README.md) · [中文说明](../README.zh-CN.md) · [Example post](../obsidian/posts/The%20long%20way%20home.md) · [Example project](../obsidian/projects/River%20Fold.md)
+[Home](../README.md) · [中文说明](../README.zh-CN.md) · [Post template](../content/templates/Post%20Template.md) · [Project template](../content/templates/Project%20Template.md)
 
-## Set up the publishing vault
+## Start with one folder
 
-Open `obsidian/` as a vault. In Obsidian, enable the built-in Templates plugin if you want it. Select `templates` as the template folder and `assets` as the attachment folder. Use **Templates → Insert template** in a new note. If copying by hand, replace `{{date}}` with a date like `2026-06-01`. Update it again when you publish or revise the note.
+Open `content/` in your editor. Copy a template into `posts/` or `projects/`, give the file a name ending in `.md`, and fill in the fields at the top. Set `publishedAt` to the date you want to show. When ready, switch `status` from `draft` to `published`. While `npm run dev` runs, save and refresh your browser to preview the page.
 
-| Vault path | Purpose |
+**Recommended editor (optional)** · Open `content/` as an Obsidian vault to browse all your files in a sidebar, edit text and preview links and images in one place. If you use its Templates feature, choose `templates` as the template folder. Set `assets` as the attachment folder. Any text editor can make the same files.
+
+| Inside `content/` | Purpose |
 | --- | --- |
 | `posts/*.md` | Independent writing at `/posts/<slug>` |
 | `projects/*.md` | Work at `/projects/<slug>` |
@@ -69,7 +71,7 @@ demoUrl: "https://example.com/garden"
 repositoryUrl: "https://example.com/source"
 ```
 
-The tools block and links appear only when provided. For a project series, set `layout: collection` and optionally `postView: cards` or `list` (default). A collection shows its summary and chapters in place of the article body. Create a file like `project-posts/garden-atlas/shade.md` in the vault.
+The tools block and links appear only when provided. For a project series, set `layout: collection` and optionally `postView: cards` or `list` (default). A collection shows its summary and chapters in place of the article body. Create a file like `project-posts/garden-atlas/shade.md` under `content/`.
 
 ```md
 ---
@@ -90,13 +92,13 @@ I marked the end of each shadow in chalk.
 
 Chapters use `project`, `section` and `order` instead of `category`. The parent must be a collection. Choose a section name and a positive integer unique in that section. Tags and update dates are optional. Publish the parent before or alongside the chapters.
 
-## Writing features
+## Standard Markdown and optional shortcuts
 
 - Use ordinary Markdown headings, lists, tables, tasks and fenced code. Keep literal braces and angle brackets inside inline code when needed.
-- Link by file name, vault path or slug. For example, `[[River Fold]]`, `[[projects/River Fold|map]]` and `[[River Fold#The last turn|shortcut]]` resolve to public routes. Use a vault path if a name is ambiguous.
-- Add `![[assets/river-fold.png|Illustrated map]]` or `![Illustrated map](assets/river-fold.png)`. Supported vault images include PNG, JPEG, WebP, GIF and AVIF. Remote embeds and embedded notes are unsupported. A file already in `public/images/` can use `/images/name.png`.
+- Use ordinary links like `[A project](/projects/garden-atlas)`, relative Markdown links like `[Map](../projects/River%20Fold.md)` or a Wiki link by file name, path relative to `content/` or slug. For example, `[[River Fold]]`, `[[projects/River Fold|map]]` and `[[River Fold#The last turn|shortcut]]` resolve to public routes. Use a path relative to `content/` if a name is ambiguous.
+- Add `![Illustrated map](../assets/river-fold.png)` in a post or use `![[assets/river-fold.png|Illustrated map]]`. Supported local images include PNG, JPEG, WebP, GIF and AVIF. Remote embeds and embedded notes are unsupported. A file already in `public/images/` can use `/images/name.png`.
 - Use a callout marker such as `> [!TIP] Bring a pencil` followed by another blockquote line. Other supported types are NOTE, INFO, WARNING and CAUTION.
-- Avoid raw HTML, JSX, JavaScript expressions, imports, exports, Dataview and Mermaid. Treat the vault as trusted source material.
+- Avoid raw HTML, JSX, JavaScript expressions, imports, exports, Dataview and Mermaid. Publish only trusted files.
 
 ## Troubleshooting
 
@@ -105,4 +107,4 @@ Chapters use `project`, `section` and `order` instead of `category`. The parent 
 - **A deployment still shows old content.** Confirm the note and its assets are in the deployed commit, then check the host's build log. A local save alone does not deploy.
 - **You want to withdraw a note.** Remove incoming links, set `status: archived`, commit and redeploy. Revert the commit to restore it. Earlier commits and earlier deployments can still contain the material.
 
-Generated files in `content/` and `public/content/` are local build output. Never keep originals there. A successful sync removes obsolete files listed in the previous manifest.
+Generated files in `.generated/` and `public/content/` are local build output. Never keep originals there. A successful sync removes obsolete files listed in the previous manifest.

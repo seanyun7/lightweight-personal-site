@@ -11,6 +11,7 @@
     "content:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/content/*.test.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "check:preview": "node scripts/check-preview.mjs",
     "check": "npm run content:sync && npm run content:check && npm run content:test && npm run lint && npm run typecheck"
   },
   "dependencies": {
