@@ -1,6 +1,6 @@
 # Lightweight Personal Site
 
-**Write Markdown in Obsidian or any text editor. Publish your personal website with Git.** One local folder holds your posts and projects. No database or hosted CMS required.
+**A minimalist personal website with a lightweight Markdown CMS.** Your posts and projects live in one folder, [`content/`](content/). Write a Markdown file in any text editor, save it and preview the page. Publish with Git. No database or separate admin panel required.
 
 [中文说明](README.zh-CN.md) · [Writing guide](docs/writing.md) · [AI setup](AGENTS.md) · [MIT](LICENSE)
 
@@ -9,7 +9,7 @@
 ## What makes it lightweight?
 
 - **A quiet page for two kinds of work.** Home puts essays and projects in a single timeline. Posts uses a reading list. Projects gives images more room. All four pages share typography, spacing and keyboard navigation.
-- **The vault is the CMS.** A hosted CMS usually adds accounts, a content API and a second place to maintain your writing. Here the files you edit are the source. There is no database, dashboard, API key or Obsidian plugin to run.
+- **One folder to manage.** Add a file to `content/posts/` for an article or `content/projects/` for a project. The site reads the title, date and category at the top of the file. You never have to paste your writing into another app.
 - **One edit updates the whole site.** Change a category in a note and its archive filter changes too. The same metadata powers search, related reading, recent updates, RSS and the sitemap. A note can link directly to a heading in another note.
 - **A reviewable publishing history.** Git records the words and images that changed. The build checks slugs, links, dates and assets before rendering. Revert a commit to restore an earlier edition.
 
@@ -45,11 +45,27 @@ Replace the four linked example notes together, or remove their cross-links befo
 
 **Setting up with an AI assistant?** Paste this into a chat opened in your new repository.
 
-> Read AGENTS.md and help me set up my personal website. Ask me for the missing public details in one message. Keep the four navigation links and the minimalist layout. Let me preview the result before publishing.
+> Read AGENTS.md and docs/writing.md. Help me personalize this site. Ask for missing public details and what to do with the demo in one message. Keep the four navigation links and minimalist layout. Put my posts and projects in content/. Run the checks and production build, then give me a local preview link. Wait for my approval before publishing.
 
-## From Obsidian to a live page
+## Write in one folder
 
-Open **`obsidian/`** as a vault, or use any text editor. Keep personal notes outside this publishing vault. Try saving the following as `obsidian/posts/Window Light.md`.
+| Folder | What goes here |
+| --- | --- |
+| `content/posts/` | Articles, one `.md` file per post |
+| `content/projects/` | Projects, one `.md` file per project |
+| `content/assets/` | Images used in your writing |
+| `content/templates/` | Starting points to copy into the folders above |
+| `content/project-posts/` | Optional chapters for a series. Create this folder when needed. |
+
+### Recommended editor · Obsidian
+
+Any text editor works. We recommend [Obsidian](https://obsidian.md/) because you can see all your files in one sidebar, edit a note and preview its formatting, links and images in the same window. Choose **Open folder as vault** and select the existing `content/` folder. No plugin or sync service is required. Set the attachment folder to `assets` and, if you use Templates, choose `templates`.
+
+**Already using an earlier version?** Back up your notes before updating. Move any remaining personal notes, attachments and local Obsidian settings from the old folder into `content/` without overwriting files. Reopen `content/` as your vault. Links within the folder keep their paths.
+
+### Try your first post
+
+Save this as `content/posts/Window Light.md`. The six lines between the two `---` markers describe the page. Everything below them is the article.
 
 ```md
 ---
@@ -67,7 +83,7 @@ tags: [Light, Sketchbook]
 The shadow reached all the way to the door.
 ```
 
-With `npm run dev` running, save and refresh **/posts/window-light**. For a project, use `obsidian/projects/` and the same fields. See [all fields, images, Wiki links and collections](docs/writing.md).
+With `npm run dev` running, save and refresh **/posts/window-light**. For a project, use `content/projects/` and the same fields. See [all fields, images, Wiki links and collections](docs/writing.md).
 
 ### Connect hosting once
 
@@ -80,13 +96,13 @@ Import your GitHub copy into Vercel as **Next.js**. Use the repository root, Nod
 3. With Vercel connected, a branch push can provide a preview. Merge to `main` to publish, or push directly to your production branch. GitHub Actions runs checks independently of hosting.
 
 ```sh
-git add "obsidian/posts/Window Light.md"
+git add "content/posts/Window Light.md"
 git diff --cached
 git commit -m "Publish Window light"
 git push
 ```
 
-Saving a note updates the local preview. The Git push triggers the connected host. The build converts Markdown into MDX, copies referenced assets and renders the site. Generated `content/` and `public/content/` stay out of Git.
+Saving a note updates the local preview. The Git push triggers the connected host. The build converts Markdown into MDX, copies referenced assets and renders the site. Commit your sources in `content/`. Generated `.generated/` and `public/content/` stay out of Git.
 
 > **Privacy** · Only published notes appear on the site. Anyone with repository access can still read committed drafts, archived notes, files and Git history. Keep sensitive work outside the repository. Everything under `public/` is directly accessible.
 
@@ -94,9 +110,10 @@ Saving a note updates the local preview. The Git push triggers the connected hos
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Sync the vault, watch saves and serve locally |
+| `npm run dev` | Read the content folder, watch saves and serve locally |
 | `npm run check` | Sync, verify output, run tests, lint and type-check |
 | `npm run build` | Regenerate and verify content, then build the production site |
+| `npm run check:preview` | After building, start a temporary server and check the archives, sample routes and sitemap |
 | `npm start` | Serve a completed production build |
 | `npm run content:sync` | Regenerate content manually if a file watcher misses a save |
 

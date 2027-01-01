@@ -50,7 +50,8 @@ const PROJECT_POST_FIELDS = new Set([
   "section",
   "order"
 ]);
-const GENERATED_MANIFEST = "content/.generated-manifest.json";
+const GENERATED_ROOT = ".generated";
+const GENERATED_MANIFEST = `${GENERATED_ROOT}/.generated-manifest.json`;
 
 const markdownProcessor = unified()
   .use(remarkParse)
@@ -320,11 +321,11 @@ function sourceIsVisible(note) {
   return note.data.status === "published";
 }
 
-async function loadNotes(vaultRoot) {
+async function loadNotes(sourceRoot) {
   const definitions = [
-    { type: "post", directory: path.join(vaultRoot, "posts") },
-    { type: "project", directory: path.join(vaultRoot, "projects") },
-    { type: "project-post", directory: path.join(vaultRoot, "project-posts") }
+    { type: "post", directory: path.join(sourceRoot, "posts") },
+    { type: "project", directory: path.join(sourceRoot, "projects") },
+    { type: "project-post", directory: path.join(sourceRoot, "project-posts") }
   ];
   const notes = [];
 
@@ -339,7 +340,7 @@ async function loadNotes(vaultRoot) {
       const identity = {
         type: definition.type,
         filePath,
-        sourceKey: normalizedRelative(vaultRoot, filePath).replace(/\.md$/i, ""),
+        sourceKey: normalizedRelative(sourceRoot, filePath).replace(/\.md$/i, ""),
         fileName: path.basename(filePath, path.extname(filePath))
       };
       // Keep drafts addressable for link checks even while their bodies are incomplete.
@@ -404,7 +405,7 @@ function resolveNoteTarget(index, target, currentNote) {
     throw new ContentPipelineError(`Unresolved Wiki link target "${target}"`, currentNote.filePath);
   }
   if (candidates.length > 1) {
-    throw new ContentPipelineError(`Ambiguous Wiki link target "${target}"; use its vault-relative path`, currentNote.filePath);
+    throw new ContentPipelineError(`Ambiguous Wiki link target "${target}"; use its path relative to content/`, currentNote.filePath);
   }
   return candidates[0];
 }
@@ -477,9 +478,9 @@ function resolveAsset(note, target, context) {
   }
 
   const relativeToNote = path.resolve(path.dirname(note.filePath), cleanTarget);
-  const relativeToVault = path.resolve(context.vaultRoot, cleanTarget);
+  const relativeToContent = path.resolve(context.sourceRoot, cleanTarget);
   const relativeToAssets = path.resolve(context.assetsRoot, cleanTarget.replace(/^assets\//i, ""));
-  const direct = [relativeToNote, relativeToVault, relativeToAssets]
+  const direct = [relativeToNote, relativeToContent, relativeToAssets]
     .find((candidate) => context.assetIndex.byPath.has(candidate));
   const baseCandidates = context.assetIndex.byBaseName.get(path.basename(cleanTarget).normalize("NFKC").toLocaleLowerCase()) ?? [];
   const filePath = direct ? context.assetIndex.byPath.get(direct) : baseCandidates.length === 1 ? baseCandidates[0] : undefined;
@@ -488,10 +489,10 @@ function resolveAsset(note, target, context) {
     if (baseCandidates.length > 1) {
       throw new ContentPipelineError(`Ambiguous image "${cleanTarget}"; use its assets-relative path`, note.filePath);
     }
-    throw new ContentPipelineError(`Image "${cleanTarget}" does not exist under obsidian/assets`, note.filePath);
+    throw new ContentPipelineError(`Image "${cleanTarget}" does not exist under content/assets`, note.filePath);
   }
   if (!isInside(context.assetsRoot, filePath)) {
-    throw new ContentPipelineError(`Image "${cleanTarget}" must be stored under obsidian/assets`, note.filePath);
+    throw new ContentPipelineError(`Image "${cleanTarget}" must be stored under content/assets`, note.filePath);
   }
 
   const extension = path.extname(filePath).toLowerCase();
@@ -509,6 +510,23 @@ function resolveAsset(note, target, context) {
   }
   note.assets.set(outputPath, filePath);
   return `/${outputPath.replace(/^public\//, "")}`;
+}
+
+function noteLink(target, heading, note, context) {
+  const targetNote = resolveNoteTarget(context.noteIndex, target, note);
+  if (!sourceIsVisible(targetNote)) {
+    throw new ContentPipelineError(`Visible content cannot link to hidden content "${targetNote.slug}"`, note.filePath);
+  }
+  const id = heading ? resolveHeadingId(targetNote, heading, note) : undefined;
+  return { url: routeForNote(targetNote) + (id ? `#${id}` : ""), title: targetNote.title };
+}
+
+function decodePath(value, note) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    throw new ContentPipelineError(`Invalid URL encoding in "${value}"`, note.filePath);
+  }
 }
 
 function wikiTextNodes(value, note, context) {
@@ -535,13 +553,8 @@ function wikiTextNodes(value, note, context) {
       const alt = parsed.alias && !/^\d+(?:x\d+)?$/i.test(parsed.alias) ? parsed.alias : displayName;
       nodes.push({ type: "image", url, alt });
     } else {
-      const targetNote = resolveNoteTarget(context.noteIndex, parsed.target, note);
-      if (sourceIsVisible(note) && !sourceIsVisible(targetNote)) {
-        throw new ContentPipelineError(`Visible content cannot link to hidden content "${targetNote.slug}"`, note.filePath);
-      }
-      const headingId = parsed.heading ? resolveHeadingId(targetNote, parsed.heading, note) : undefined;
-      const url = `${routeForNote(targetNote)}${headingId ? `#${headingId}` : ""}`;
-      const label = parsed.alias ?? (parsed.heading && !parsed.target ? parsed.heading : targetNote.title);
+      const { url, title } = noteLink(parsed.target, parsed.heading, note, context);
+      const label = parsed.alias ?? (parsed.heading && !parsed.target ? parsed.heading : title);
       nodes.push({ type: "link", url, children: [{ type: "text", value: label }] });
     }
     cursor = pattern.lastIndex;
@@ -562,7 +575,17 @@ function transformInlineContent(node, note, context) {
     } else {
       transformInlineContent(child, note, context);
       if (child.type === "image") {
-        child.url = resolveAsset(note, child.url, context);
+        child.url = resolveAsset(note, decodePath(child.url, note), context);
+      } else if (child.type === "link" && !/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(child.url)) {
+        const [file, anchor = ""] = child.url.split("#");
+        if (/\.md$/i.test(file)) {
+          const relative = path.resolve(path.dirname(note.filePath), decodePath(file, note));
+          if (!isInside(context.sourceRoot, relative)) {
+            throw new ContentPipelineError("Markdown links must stay inside content/", note.filePath);
+          }
+          const target = normalizedRelative(context.sourceRoot, relative);
+          child.url = noteLink(target, decodePath(anchor, note), note, context).url;
+        }
       }
       nextChildren.push(child);
     }
@@ -731,9 +754,12 @@ function manifestText(paths) {
 
 export async function buildContent(options = {}) {
   const repoRoot = path.resolve(options.repoRoot ?? defaultRepoRoot());
-  const vaultRoot = path.join(repoRoot, "obsidian");
-  const assetsRoot = path.join(vaultRoot, "assets");
-  const notes = await loadNotes(vaultRoot);
+  const sourceRoot = path.join(repoRoot, "content");
+  if (!(await pathExists(sourceRoot))) {
+    throw new ContentPipelineError("Missing content/ folder. Put Markdown in content/posts/ or content/projects/.", sourceRoot);
+  }
+  const assetsRoot = path.join(sourceRoot, "assets");
+  const notes = await loadNotes(sourceRoot);
   const noteIndex = buildNoteIndex(notes);
   validateRelations(notes.filter(note => note.data.status !== "draft"), noteIndex);
 
@@ -742,7 +768,7 @@ export async function buildContent(options = {}) {
   const images = await listFiles(path.join(publicRoot, "images"));
   const context = {
     publicImages: new Set(images.map(file => "/" + normalizedRelative(publicRoot, file))),
-    vaultRoot,
+    sourceRoot,
     assetsRoot,
     noteIndex,
     assetIndex: buildAssetIndex(assetFiles, assetsRoot)
@@ -752,14 +778,14 @@ export async function buildContent(options = {}) {
   for (const note of notes.filter(sourceIsVisible)) {
     const directory = note.type === "post" ? "posts" : note.type === "project" ? "projects" : "project-posts";
     const outputSlug = note.type === "project-post" ? `${note.data.project}/${note.slug}` : note.slug;
-    generated.set(`content/${directory}/${outputSlug}.mdx`, generatedMarkdown(note, context));
+    generated.set(`${GENERATED_ROOT}/${directory}/${outputSlug}.mdx`, generatedMarkdown(note, context));
     for (const [outputPath, sourcePath] of note.assets) {
       generated.set(outputPath, await fs.readFile(sourcePath));
     }
   }
 
   generated.set(GENERATED_MANIFEST, manifestText([...generated.keys()]));
-  return { repoRoot, vaultRoot, notes, generated };
+  return { repoRoot, sourceRoot, notes, generated };
 }
 
 async function readOldManifest(repoRoot) {
@@ -779,9 +805,9 @@ async function readOldManifest(repoRoot) {
 
 function managedAbsolutePath(repoRoot, relativePath) {
   const absolutePath = path.resolve(repoRoot, relativePath);
-  const managed = ["content/posts", "content/projects", "content/project-posts", "public/content"]
+  const managed = [GENERATED_ROOT, "public/content"]
     .some(dir => isInside(path.join(repoRoot, dir), absolutePath));
-  if (!managed && relativePath !== GENERATED_MANIFEST) {
+  if (!managed) {
     throw new ContentPipelineError(`Managed path is outside the generated directories: "${relativePath}"`);
   }
   return absolutePath;
@@ -825,21 +851,10 @@ export async function syncContent(options = {}) {
 }
 
 async function actualManagedFiles(repoRoot) {
-  const roots = [
-    path.join(repoRoot, "content", "posts"),
-    path.join(repoRoot, "content", "projects"),
-    path.join(repoRoot, "content", "project-posts"),
-    path.join(repoRoot, "public", "content")
+  const files = [
+    ...await listFiles(path.join(repoRoot, GENERATED_ROOT)),
+    ...await listFiles(path.join(repoRoot, "public", "content"))
   ];
-  const files = [];
-  for (const root of roots) {
-    files.push(...await listFiles(root, (filePath) => root.includes(`${path.sep}content${path.sep}posts`) || root.includes(`${path.sep}content${path.sep}projects`) || root.includes(`${path.sep}content${path.sep}project-posts`)
-      ? filePath.endsWith(".mdx")
-      : true));
-  }
-  if (await pathExists(path.join(repoRoot, GENERATED_MANIFEST))) {
-    files.push(path.join(repoRoot, GENERATED_MANIFEST));
-  }
   return files.map((filePath) => normalizedRelative(repoRoot, filePath));
 }
 

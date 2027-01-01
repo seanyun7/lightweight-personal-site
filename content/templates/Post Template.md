@@ -4,7 +4,6 @@ title: ""
 slug: ""
 summary: ""
 publishedAt:
-updatedAt: {{date}}
 category: "Field Notes"
 tags: []
 pinned: false

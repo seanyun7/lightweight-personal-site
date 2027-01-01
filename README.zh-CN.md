@@ -1,6 +1,6 @@
 # Lightweight Personal Site
 
-**用 Obsidian 或任意文本编辑器写 Markdown，用 Git 发布个人网站。** 文章和项目保存在同一个本地文件夹里，无需单独维护数据库或 CMS 后台。
+**一个极简个人网站，自带轻量级 Markdown CMS。** 管理网站内容就像管理一个文件夹。把文章和项目写成 Markdown 文件，放进 [`content/`](content/)，保存后就能在本地预览。用 Git 发布，无需数据库或单独的管理后台。
 
 [English](README.md) · [字段与写作指南](docs/writing.md) · [AI 配置说明](AGENTS.md) · [MIT 许可](LICENSE)
 
@@ -9,7 +9,7 @@
 ## 这套方案轻量在哪里
 
 - **极简阅读体验。** 首页按时间展示文章与项目，文章列表方便浏览标题和摘要，项目页用大图展示作品。四个导航入口在电脑和手机上保持一致。
-- **Markdown 文件就是内容库。** 可以在 Obsidian 里写，也可以直接用文本编辑器。无需维护数据库、CMS 后台、内容 API 或同步插件。
+- **只维护一份文件。** 在任意文本编辑器里修改原文，网站会读取文件开头的标题、日期和分类，不用再把内容复制到另一个后台。
 - **一份内容，多处更新。** 笔记里的分类和标签自动生成筛选项。首页、搜索、关联阅读、RSS 和站点地图共用这份数据。修改分类无需改组件。
 - **发布可预览，修改可追溯。** 构建会检查日期、重复网址、Wiki 链接和图片。通过 Git 可以查看改动，撤销提交并重新部署。
 
@@ -41,21 +41,29 @@ npm run dev
 
 想让 AI 帮你搭建，可以在自己的仓库中发送这段话。
 
-> 请阅读 AGENTS.md，一次性询问还缺哪些公开资料，帮我搭建个人网站。保留四个导航和极简风格，不编造个人经历或联系方式。先在本地预览，等我确认后再发布。
+> 请先读 AGENTS.md 和 docs/writing.md，帮我搭建个人网站。一次性询问缺少的公开资料，以及如何处理示例内容。保留四个导航和极简风格，把文章和项目写进 content/。完成后运行检查和生产构建，给我本地预览链接，等我确认后再发布。
 
-## 用 Obsidian 写作
-
-将 `obsidian/` 文件夹作为独立仓库打开。可选用 Obsidian 核心插件「模板」，模板目录设为 `templates`，附件目录设为 `assets`。手动复制模板时要把 `{{date}}` 替换成实际日期。
+## 一个文件夹管理内容
 
 | 文件夹 | 内容 |
 | --- | --- |
-| `obsidian/posts/` | 独立文章 |
-| `obsidian/projects/` | 项目介绍 |
-| `obsidian/project-posts/` | 可选的项目系列文章 |
-| `obsidian/assets/` | 图片素材 |
-| `obsidian/templates/` | 三种笔记模板 |
+| `content/posts/` | 独立文章 |
+| `content/projects/` | 项目介绍 |
+| `content/project-posts/` | 可选的项目系列文章，用到时再创建 |
+| `content/assets/` | 图片素材 |
+| `content/templates/` | 三种笔记模板 |
 
-例如新建 `obsidian/posts/窗边的光.md`，写入以下内容。
+### 推荐使用 Obsidian，也可以用任何文本编辑器
+
+在 [Obsidian](https://obsidian.md/) 里选择「打开本地仓库」，选中现有的 `content/` 文件夹。左侧可以看到所有文章、项目和图片，点开文件就能直接修改，还能在同一个窗口里查看排版、图片和笔记之间的链接。
+
+把附件目录设为 `assets`，如果使用「模板」功能，就把模板目录设为 `templates`。不用安装第三方插件，也不用配置同步服务。用其他文本编辑器时，直接复制模板文件就行。
+
+**如果你用过旧版**，请先备份笔记。更新后，把旧目录里剩余的个人笔记、图片和本地 Obsidian 设置（隐藏的 `.obsidian/`）合并到 `content/`，注意不要覆盖同名文件。然后在 Obsidian 里重新打开 `content/`。目录内部的相对路径不变。
+
+### 写第一篇文章
+
+文件开头两个 `---` 之间的六行告诉网站这篇文章叫什么、何时发布、放在哪个分类。下面是正文。例如新建 `content/posts/窗边的光.md`，写入以下内容。
 
 ```md
 ---
@@ -91,7 +99,7 @@ tags: [光影, 日常]
 
 ```sh
 npm run check
-git add "obsidian/posts/窗边的光.md"
+git add "content/posts/窗边的光.md"
 git diff --cached
 git commit -m "发布窗边的光"
 git push
@@ -99,7 +107,9 @@ git push
 
 如果新增图片，也要提交对应文件。连接 Vercel 后，可先推送到独立分支预览，再合并到 `main` 发布。直接推送生产分支也会触发部署。GitHub Actions 负责检查，实际部署由托管平台完成。
 
-开发和构建命令会自动生成 MDX 和图片，无需提交 `content/` 或 `public/content/`。本地预览没更新时可以运行 `npm run content:sync` 再刷新。要撤下一篇文章，先清理指向它的链接，改为 `archived`，再提交并部署。
+提交 `content/` 里改过的 Markdown 和图片。开发和构建命令会自动生成 `.generated/` 和 `public/content/`，这两个目录不用提交。本地预览没更新时可以运行 `npm run content:sync` 再刷新。要撤下一篇文章，先清理指向它的链接，改为 `archived`，再提交并部署。
+
+**发布前验证**　运行 `npm run build`，再运行 `npm run check:preview`。它会临时启动生产版网站，检查列表页、详情页和站点地图，完成后自动停止。
 
 **隐私提醒**　公开仓库中已提交的草稿、归档、图片和历史版本依然可见。私密笔记请放在仓库之外。`public/` 下的文件可直接访问。
 

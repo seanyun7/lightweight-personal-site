@@ -6,10 +6,10 @@ import { syncContent } from "./content/pipeline.mjs";
 const require = createRequire(import.meta.url);
 await syncContent();
 
-// Coalesce atomic saves from Obsidian and serialize writes to the manifest.
+// Coalesce rapid editor saves and serialize writes to the manifest.
 let timer;
 let pending = Promise.resolve();
-const watcher = watch("obsidian", { recursive: true }, (_, file) => {
+const watcher = watch("content", { recursive: true }, (_, file) => {
   if (file && !/^(posts|projects|project-posts|assets)(\/|\\|$)/.test(file)) return;
   clearTimeout(timer);
   timer = setTimeout(() => {

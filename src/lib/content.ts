@@ -62,10 +62,10 @@ export type TableOfContentsItem = {
   title: string;
 };
 
-const contentRoot = path.join(process.cwd(), "content");
-const postDirectory = path.join(contentRoot, "posts");
-const projectDirectory = path.join(contentRoot, "projects");
-const projectPostDirectory = path.join(contentRoot, "project-posts");
+const generatedRoot = path.join(process.cwd(), ".generated");
+const postDirectory = path.join(generatedRoot, "posts");
+const projectDirectory = path.join(generatedRoot, "projects");
+const projectPostDirectory = path.join(generatedRoot, "project-posts");
 
 function optionalString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;

@@ -12,8 +12,11 @@ next-env.d.ts
 .vscode/
 .obsidian/
 .trash/
-obsidian/private/
-obsidian/drafts/
+/content/private/
+/content/drafts/
 # Recreated from Markdown at startup and build time
-/content/
+/.generated/
 /public/content/
+# Older local builds may have left output here. Only .md files are source notes.
+/content/**/*.mdx
+/content/.generated-manifest.json

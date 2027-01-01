@@ -184,10 +184,6 @@
 
 @media (min-width: 701px) {
   .minimal-home-portrait { margin: 7px 0 0 1px; }
-  .minimal-home-identity {
-    /* Align the stem of the Y with the text below. */
-    margin-left: -9px;
-  }
   .minimal-home .profile-contact { margin-top: 4px; }
   .minimal-home .profile-contact :is(.social-link, .subscribe-button) { color: #696969; }
 }
