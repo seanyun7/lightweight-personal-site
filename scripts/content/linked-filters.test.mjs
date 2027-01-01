@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getContentFilterHref, getLinkedFilterChoices, getPageSlots, queryValue } from "../../src/lib/content-filters.ts";
 
-const categories = ["Engineering", "AI", "Data", "Empty"];
-const tags = ["Cache", "Indexes", "Java", "ML", "Shared", "Unused"];
+const categories = ["Engineering", "Design", "Data", "Empty"];
+const tags = ["Cache", "Indexes", "Java", "Layout", "Shared", "Unused"];
 const items = [
   { category: "Engineering", tags: ["Cache", "Java", "Shared"] },
   { category: "Engineering", tags: ["Indexes"] },
   { category: "Data", tags: ["Indexes", "Shared"] },
-  { category: "AI", tags: ["ML"] },
+  { category: "Design", tags: ["Layout"] },
 ];
 const available = choices => choices.filter(choice => !choice.disabled).map(choice => choice.value);
 
@@ -57,21 +57,21 @@ test("each facet preserves compatible alternatives beyond the current result int
 
 test("selected values come first, followed by available and unavailable values in stable order", () => {
   const result = getLinkedFilterChoices({ categories, tags, items, activeCategory: "Data", activeTag: "Shared" });
-  assert.deepEqual(result.categories.map(choice => choice.value), ["Data", "Engineering", "AI", "Empty"]);
-  assert.deepEqual(result.tags.map(choice => choice.value), ["Shared", "Indexes", "Cache", "Java", "ML", "Unused"]);
+  assert.deepEqual(result.categories.map(choice => choice.value), ["Data", "Engineering", "Design", "Empty"]);
+  assert.deepEqual(result.tags.map(choice => choice.value), ["Shared", "Indexes", "Cache", "Java", "Layout", "Unused"]);
 });
 
 test("clearing a facet restores choices from the complete article set", () => {
   const categoryCleared = getLinkedFilterChoices({ categories, tags, items, activeTag: "Shared" });
-  assert.deepEqual(available(categoryCleared.tags), ["Shared", "Cache", "Indexes", "Java", "ML"]);
+  assert.deepEqual(available(categoryCleared.tags), ["Shared", "Cache", "Indexes", "Java", "Layout"]);
   const tagCleared = getLinkedFilterChoices({ categories, tags, items, activeCategory: "Engineering" });
-  assert.deepEqual(available(tagCleared.categories), ["Engineering", "AI", "Data"]);
+  assert.deepEqual(available(tagCleared.categories), ["Engineering", "Design", "Data"]);
   assert.equal(tagCleared.categories.find(choice => choice.value === "Empty").disabled, true);
 });
 
 test("incompatible and stale selected values stay removable", () => {
-  const result = getLinkedFilterChoices({ categories, tags, items, activeCategory: "AI", activeTag: "Cache" });
-  assert.deepEqual(result.categories[0], { value: "AI", selected: true, disabled: false });
+  const result = getLinkedFilterChoices({ categories, tags, items, activeCategory: "Design", activeTag: "Cache" });
+  assert.deepEqual(result.categories[0], { value: "Design", selected: true, disabled: false });
   assert.deepEqual(result.tags[0], { value: "Cache", selected: true, disabled: false });
   const stale = getLinkedFilterChoices({ categories, tags, items, activeTag: "Retired" });
   assert.deepEqual(stale.tags[0], { value: "Retired", selected: true, disabled: false });
