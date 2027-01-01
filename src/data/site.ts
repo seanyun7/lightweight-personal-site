@@ -13,8 +13,8 @@ export const profile = {
   name: "Mira Vale",
   role: "Illustrator & printmaker",
   avatar: "/images/avatar.svg",
-  bio: "I draw the places I pass on foot.",
-  intro: "Here you’ll find my sketchbook notes, maps and small print runs.",
+  bio: "I draw the streets, shops and river paths I pass on foot.",
+  intro: "This is my open sketchbook, with notes from daily walks, pocket maps and small print editions.",
   email: ""
 };
 
@@ -46,7 +46,7 @@ export const about: { title: string; intro: string; sections: AboutSection[] } =
     },
     {
       title: "On my desk",
-      text: "A box of citrus labels, a stack of blue proofs and the first few pages of a walking guide to the river."
+      text: "A box of citrus labels, a stack of blue proofs and the first few pages of a walking guide to the river. I’m testing the route with friends and collecting their handwritten corrections for the next edition."
     }
   ]
 };

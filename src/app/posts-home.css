@@ -31,7 +31,7 @@
 .acid-post-link:focus-visible { outline: none; }
 .acid-post:has(.acid-post-link:focus-visible) { outline: 2px solid var(--theme-accent); outline-offset: 4px; }
 .acid-post-title-mask { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
-/* One title line and two summary lines; anything longer ends in an ellipsis. */
+/* Keep titles compact and allow longer excerpts on narrow screens. */
 .acid-post-title-text { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .acid-post-summary { display: -webkit-box; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #555; font-size: var(--home-text-size); line-height: 26px; transition: color 400ms ease; }
 /* Tags run inline on one line, so a long set ends in an ellipsis; they follow the summary at a constant gap. */
@@ -61,12 +61,15 @@
   html:not([data-input="keyboard"]) .acid-post:hover .acid-post-cover { transform: translateY(-8px); transition: transform 320ms var(--ease-out) 80ms; }
   html:not([data-input="keyboard"]) .acid-post:hover .acid-post-cover-frame { box-shadow: 0 26px 40px -26px rgb(21 21 21 / .45); transition: box-shadow 320ms var(--ease-out) 80ms; }
 }
+@media (max-width: 1023px) {
+  .acid-post-summary { -webkit-line-clamp: 3; }
+}
 @media (max-width: 700px) {
   /* Mobile article lists use full-width copy without cover images. */
   .acid-post-push, .acid-post-cover { display: none; }
   .acid-post-meta { gap: 6px; }
   .acid-post-title { font-size: 23px; line-height: 1.25; }
-  .acid-post-summary { line-height: 1.5; }
+  .acid-post-summary { -webkit-line-clamp: 4; line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .acid-post-push { display: none; }
