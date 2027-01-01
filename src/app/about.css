@@ -1,0 +1,56 @@
+/* Keep the portrait and two-column details grid on the shared white paper. */
+.acid-about-page { color-scheme: light; flex: 1; overflow: visible; font-family: var(--acid-text-font); }
+.acid-about-page > .site-shell { padding-top: 80px; padding-bottom: 96px; }
+.acid-about-page .about-layout { display: grid; align-items: start; grid-template-columns: 272px minmax(0, 1fr); gap: 48px; }
+.acid-about-page .about-profile { position: sticky; top: calc(var(--acid-nav-height) + 32px); min-width: 0; }
+.acid-about-page .about-portrait { position: relative; overflow: hidden; aspect-ratio: .85; border: 1px solid var(--acid-rule); border-radius: 0; background: var(--page-paper); box-shadow: none; }
+.acid-about-page .about-profile-name { margin-top: 22px; color: var(--acid-ink); font: var(--site-display-weight) 24px/1.2 var(--site-display-font); }
+.acid-about-page .about-profile-role { margin-top: 8px; color: var(--muted); font: 400 12px/1.5 var(--acid-text-font); }
+.acid-about-page .about-contact.profile-contact { display: block; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--acid-rule); }
+.acid-about-page .about-contact .social-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
+.acid-about-page .about-contact.profile-contact .social-link {
+  justify-content: center; min-width: 0; min-height: 44px; padding: 8px 6px;
+  border: 1px solid var(--acid-rule); font: 400 11px/1.5 var(--acid-text-font);
+}
+.acid-about-page .social-link .acid-action-content { gap: 5px; }
+.acid-about-page .about-copy .page-intro { max-width: none; margin: 0 0 24px; }
+.acid-about-page .about-copy .page-intro h1 {
+  margin: 0; color: var(--acid-ink); font: var(--site-display-weight) clamp(48px, 6vw, 84px)/1.05 var(--site-display-font);
+  text-transform: uppercase;
+}
+.acid-about-page .about-title-dot { color: var(--theme-accent); }
+.acid-about-page .about-copy > p { margin: 0; color: #666; font: 400 17px/1.85 var(--acid-text-font); }
+.acid-about-page .about-stack { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--acid-rule); }
+.acid-about-page .about-stack h2 { margin: 0; color: var(--acid-ink); font: var(--site-display-weight) 22px/1.3 var(--site-display-font); }
+.acid-about-page .about-stack-description { margin: 16px 0 0; color: #666; font: 400 16px/1.75 var(--acid-text-font); }
+.acid-about-page .stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: 24px; border-top: 1px solid var(--acid-rule); border-left: 1px solid var(--acid-rule); }
+.acid-about-page .stack-grid > div { min-width: 0; padding: 24px; border-right: 1px solid var(--acid-rule); border-bottom: 1px solid var(--acid-rule); border-radius: 0; background: transparent; }
+.acid-about-page .stack-grid dt { display: flex; align-items: baseline; gap: 12px; margin: 0; color: var(--acid-ink); font: var(--site-display-weight) 14px/1.5 var(--site-display-font); }
+.acid-about-page .stack-grid dd { margin: 12px 0 0; color: #666; font: 400 14px/1.75 var(--acid-text-font); }
+.acid-about-page :is(a, button):focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
+@media (max-width: 1023px) {
+  .acid-about-page .about-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
+  .acid-about-page .about-contact .social-links { grid-template-columns: 1fr; }
+  .acid-about-page .stack-grid { grid-template-columns: 1fr; }
+  .acid-about-page .about-copy .page-intro h1 { font-size: clamp(44px, 6vw, 60px); }
+}
+@media (max-width: 700px) {
+  .acid-about-page > .site-shell { padding-top: 32px; padding-bottom: 48px; }
+  .acid-about-page .about-layout { grid-template-columns: 1fr; gap: 32px; }
+  .acid-about-page .about-profile { position: static; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 16px; align-items: center; }
+  .acid-about-page .about-portrait { grid-column: 1; grid-row: 1 / 3; width: 96px; aspect-ratio: 1; }
+  .acid-about-page .about-profile-name { grid-column: 2; grid-row: 1; align-self: end; margin: 0; font-size: clamp(18px, 5vw, 22px); }
+  .acid-about-page .about-profile-role { grid-column: 2; grid-row: 2; align-self: start; margin-top: 8px; }
+  .acid-about-page .about-contact.profile-contact { grid-column: 1 / -1; margin-top: 20px; padding-top: 16px; }
+  .acid-about-page .about-copy .page-intro { margin-bottom: 20px; }
+  .acid-about-page .about-copy .page-intro h1 { font-size: clamp(38px, 10vw, 60px); }
+  .acid-about-page .about-copy > p { font-size: 16px; line-height: 1.75; }
+  .acid-about-page .about-stack { margin-top: 28px; padding-top: 24px; }
+  .acid-about-page .about-stack h2 { font-size: 20px; }
+  .acid-about-page .about-stack-description { font-size: 15px; }
+  .acid-about-page .stack-grid { margin-top: 20px; }
+  .acid-about-page .stack-grid > div { padding: 20px; }
+}
+@media (prefers-contrast: more) {
+  .acid-about-page { --acid-rule: var(--acid-ink); }
+}

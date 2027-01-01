@@ -1,0 +1,51 @@
+{
+  "name": "inkfold",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run content:sync && npm run content:check && next build --webpack",
+    "start": "next start",
+    "content:sync": "node scripts/content/sync.mjs",
+    "content:check": "node scripts/content/sync.mjs --check",
+    "content:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/content/*.test.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run content:sync && npm run content:check && npm run content:test && npm run lint && npm run typecheck"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@shikijs/rehype": "^4.4.2",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "lucide-react": "0.468.0",
+    "motion": "^14.2.0",
+    "next": "16.5.3",
+    "next-mdx-remote": "^6.0.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
+    "unified": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "autoprefixer": "10.5.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "postcss": "8.5.26",
+    "tailwindcss": "3.4.18",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18.0 <23"
+  },
+  "overrides": {
+    "postcss-selector-parser": "7.1.6"
+  }
+}

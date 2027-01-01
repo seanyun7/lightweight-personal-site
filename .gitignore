@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.env*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+.obsidian/
+.trash/
+obsidian/private/
+obsidian/drafts/
+# Recreated from Markdown at startup and build time
+/content/
+/public/content/
