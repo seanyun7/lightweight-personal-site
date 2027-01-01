@@ -1,6 +1,6 @@
 # Lightweight Personal Site
 
-**用 Obsidian 写作，用 Git 发布个人网站。** 这套轻量化个人网站方案把极简主页、文章、作品集和个人简介放在一起。内容保存在本地 Markdown 文件里，无需单独维护数据库或 CMS 后台。
+**用 Obsidian 或任意文本编辑器写 Markdown，用 Git 发布个人网站。** 文章和项目保存在同一个本地文件夹里，无需单独维护数据库或 CMS 后台。
 
 [English](README.md) · [字段与写作指南](docs/writing.md) · [AI 配置说明](AGENTS.md) · [MIT 许可](LICENSE)
 

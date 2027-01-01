@@ -1,6 +1,6 @@
 # Lightweight Personal Site
 
-**Write in Obsidian. Publish your personal website with Git.** A minimalist homepage, journal and project portfolio powered by a local folder of Markdown files. No database or hosted CMS required.
+**Write Markdown in Obsidian or any text editor. Publish your personal website with Git.** One local folder holds your posts and projects. No database or hosted CMS required.
 
 [中文说明](README.zh-CN.md) · [Writing guide](docs/writing.md) · [AI setup](AGENTS.md) · [MIT](LICENSE)
 
