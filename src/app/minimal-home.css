@@ -3,6 +3,8 @@
   --metadata-color: #767676;
   --theme-accent: #151515;
   --home-text-size: 1.0625rem;
+  --list-space: 32px;
+  --list-gap: 9px;
 }
 
 .minimal-home {
@@ -32,6 +34,7 @@
 
 .minimal-home-portrait {
   grid-area: photo;
+  align-self: start;
   width: var(--portrait-size);
   position: relative;
   aspect-ratio: 1;
@@ -48,6 +51,7 @@
 
 .minimal-home-heading {
   grid-area: name;
+  align-self: start;
   display: grid;
   gap: 9px;
   margin-bottom: 5px;
@@ -56,7 +60,12 @@
 .minimal-home-identity {
   margin: 0;
   font: 450 2.9375rem/1.15 var(--site-display-font);
+  text-box: trim-start cap alphabetic;
   text-wrap: balance;
+}
+
+@supports not (text-box: trim-start cap alphabetic) {
+  .minimal-home-identity { margin-top: -.21em; }
 }
 
 .minimal-home-role {
@@ -77,6 +86,8 @@
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
+
+.intro-about-end { display: none; }
 
 .minimal-home-site-intro {
   display: block;
@@ -183,13 +194,10 @@
 }
 
 @media (min-width: 701px) {
-  .minimal-home-portrait { margin: 7px 0 0 1px; }
+  .minimal-home-portrait, .minimal-home-heading { margin-top: 7px; }
+  .minimal-home-portrait { margin-left: 1px; }
   .minimal-home .profile-contact { margin-top: 4px; }
   .minimal-home .profile-contact :is(.social-link, .subscribe-button) { color: #696969; }
-}
-
-.minimal-note-list {
-  --row-padding: 32px;
 }
 
 .minimal-home-recent-heading {
@@ -212,7 +220,7 @@
 .minimal-home-updates { border-top: 0; }
 
 .minimal-home-updates .acid-post:first-child {
-  padding-block-start: calc(var(--row-padding) + 1px - var(--recent-heading-height) / 2);
+  padding-block-start: calc(var(--list-space) + 1px - var(--recent-heading-height) / 2);
 }
 
 /* Keep only the secondary links above the stretched detail link, even during the row transform. */
@@ -391,37 +399,73 @@
 @media (max-width: 700px) {
   .minimal-page {
     --home-text-size: 1rem;
+    --list-space: clamp(20px, 5.5vw, 32px);
+    --archive-space: clamp(10px, 3vw, 20px);
+    --mobile-index-top: clamp(28px, 8vw, 48px);
+    --mobile-list-title: clamp(1.125rem, 4.85vw, 1.4375rem);
+    --mobile-list-summary: clamp(.875rem, 3.6vw, 1rem);
+    --mobile-section-label: clamp(.8125rem, 3.35vw, .9375rem);
   }
 
   .minimal-home {
-    padding-bottom: 39px;
+    padding-bottom: var(--archive-space);
   }
 
   .minimal-home-intro {
-    --portrait-size: 108px;
+    grid-template-columns: max-content minmax(0, 1fr);
     min-height: 0;
     grid-template-areas: "photo name" "bio bio" "links links";
-    column-gap: 18px;
-    padding-block: 70px calc(76px - var(--recent-heading-height) / 2);
+    column-gap: 14px;
+    padding-block: clamp(24px, 8vw, 48px) clamp(18px, 6vw, 36px);
   }
 
-  .minimal-home-heading { gap: 5px; margin-bottom: 0; }
-  .minimal-home-bio { margin-top: 16px; }
+  .minimal-home-portrait { width: auto; height: 100%; border: 0; border-radius: 8px; }
+  .minimal-home-heading {
+    gap: clamp(6px, 1.75vw, 9px);
+    margin-bottom: 0;
+    /* The square portrait fills this row, extending just beyond the lettering. */
+    padding-block: 2px;
+  }
+  .minimal-home-bio {
+    margin-top: 16px;
+    font-size: clamp(.875rem, 3.75vw, 1rem);
+    line-height: 1.55;
+    text-wrap: wrap;
+  }
+  .intro-about-inline { display: none; }
+  .intro-about-end { display: inline; }
+  .minimal-home .profile-contact { margin-top: 6px; }
   .minimal-home .profile-contact :is(.social-link, .subscribe-button) {
     min-height: 40px;
     padding-bottom: calc(40px - var(--intro-line-height));
   }
-  .minimal-home-identity { font-size: clamp(1.75rem, 6vw + 4px, 2.25rem); font-weight: var(--site-display-weight); }
-  .minimal-home-role { font-size: .9375rem; color: #666; }
+  .minimal-home-identity { font-size: clamp(1.5625rem, 6.85vw, 2.125rem); font-weight: var(--site-display-weight); }
+  .minimal-home-role {
+    font-size: clamp(.875rem, 3.75vw, 1rem);
+    color: #666;
+  }
+  @supports (text-box: trim-end cap alphabetic) {
+    .minimal-home-role {
+      text-box: trim-end cap alphabetic;
+      /* Keep the descender of the g in Engineer inside the portrait height. */
+      padding-bottom: .2em;
+    }
+  }
 
   .profile-contact,
   .profile-contact .social-links {
     column-gap: 12px;
   }
 
+  .minimal-home-recent-heading,
+  .minimal-home-archive-links a { font-size: var(--mobile-section-label); }
+  .minimal-home-archive-count { font-size: .75rem; }
+
   .minimal-home-archive-links {
-    gap: 4px 20px;
-    margin-top: 33px;
+    --archive-arrow-size: 15px;
+    --archive-arrow-gap: 5px;
+    gap: 4px 16px;
+    margin-top: var(--archive-space);
   }
 }
 
@@ -430,16 +474,11 @@
 }
 
 @media (max-width: 380px) {
-  .minimal-home-intro { --portrait-size: 104px; }
   .minimal-home-archive-links { --archive-arrow-gap: 4px; column-gap: 14px; }
   .minimal-home-archive-links .acid-action-label { gap: 5px; }
 }
 
 @media (max-width: 370px) {
-  .minimal-home-intro {
-    --portrait-size: 72px;
-    padding-block: 66px calc(72px - var(--recent-heading-height) / 2);
-  }
   .minimal-home .profile-contact {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
