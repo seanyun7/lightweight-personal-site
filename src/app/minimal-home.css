@@ -29,7 +29,7 @@
   /* Balance the portrait between the header and the Recent updates rule. */
   --portrait-gap: 96px;
   min-height: calc(var(--portrait-size) + 2 * var(--portrait-gap) - var(--recent-heading-height) / 2);
-  padding-block: 45px calc(52px - var(--recent-heading-height) / 2);
+  padding-block: 45px calc(45px - var(--recent-heading-height) / 2);
 }
 
 .minimal-home-portrait {
@@ -194,9 +194,8 @@
 }
 
 @media (min-width: 701px) {
-  .minimal-home-portrait, .minimal-home-heading { margin-top: 7px; }
   .minimal-home-portrait { margin-left: 1px; }
-  .minimal-home .profile-contact { margin-top: 4px; }
+  .minimal-home .profile-contact { margin-block: 4px -7px; }
   .minimal-home .profile-contact :is(.social-link, .subscribe-button) { color: #696969; }
 }
 
@@ -416,7 +415,12 @@
     min-height: 0;
     grid-template-areas: "photo name" "bio bio" "links links";
     column-gap: 14px;
-    padding-block: clamp(24px, 8vw, 48px) clamp(18px, 6vw, 36px);
+    --tap-height: 40px;
+    --intro-bottom: clamp(18px, 6vw, 36px);
+    /* Mirror the space from the contact glyphs to the Recent updates rule. */
+    --contact-tail: calc(var(--tap-height) - var(--intro-line-height) / 2 - 6px);
+    padding-block-start: calc(var(--intro-bottom) + var(--contact-tail) + var(--recent-heading-height) / 2);
+    padding-block-end: var(--intro-bottom);
   }
 
   .minimal-home-portrait { width: auto; height: 100%; border: 0; border-radius: 8px; }
@@ -436,8 +440,8 @@
   .intro-about-end { display: inline; }
   .minimal-home .profile-contact { margin-top: 6px; }
   .minimal-home .profile-contact :is(.social-link, .subscribe-button) {
-    min-height: 40px;
-    padding-bottom: calc(40px - var(--intro-line-height));
+    min-height: var(--tap-height);
+    padding-bottom: calc(var(--tap-height) - var(--intro-line-height));
   }
   .minimal-home-identity { font-size: clamp(1.5625rem, 6.85vw, 2.125rem); font-weight: var(--site-display-weight); }
   .minimal-home-role {
