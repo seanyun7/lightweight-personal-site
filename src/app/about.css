@@ -28,9 +28,11 @@
 .acid-about-page .stack-grid dt { display: flex; align-items: baseline; gap: 12px; margin: 0; color: var(--acid-ink); font: var(--site-display-weight) 14px/1.5 var(--site-display-font); }
 .acid-about-page .stack-grid dd { margin: 12px 0 0; color: #666; font: 400 14px/1.75 var(--acid-text-font); }
 .acid-about-page :is(a, button):focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
+@media (700px < width <= 1023px) {
+  .acid-about-page .about-contact .social-links { grid-template-columns: 1fr; }
+}
 @media (max-width: 1023px) {
   .acid-about-page .about-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 40px; }
-  .acid-about-page .about-contact .social-links { grid-template-columns: 1fr; }
   .acid-about-page .stack-grid { grid-template-columns: 1fr; }
   .acid-about-page .about-copy .page-intro h1 { font-size: clamp(44px, 6vw, 60px); }
 }

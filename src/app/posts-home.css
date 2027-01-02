@@ -7,14 +7,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  padding-block: var(--row-padding) calc(var(--row-padding) + 1px);
+  padding-block: var(--list-space) calc(var(--list-space) + 1px);
 }
 .acid-post-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--acid-rule); transform-origin: left center; pointer-events: none; }
 /* The same four tracks fit beside a cover or across the entire row. */
 .acid-post-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 9px;
+  row-gap: var(--list-gap, 9px);
   min-width: 0;
   padding-right: var(--row-shift);
 }
@@ -68,8 +68,8 @@
   /* Mobile article lists use full-width copy without cover images. */
   .acid-post-push, .acid-post-cover { display: none; }
   .acid-post-meta { gap: 6px; }
-  .acid-post-title { font-size: 23px; line-height: 1.25; }
-  .acid-post-summary { -webkit-line-clamp: 4; line-height: 1.5; }
+  .acid-post-title { font-size: var(--mobile-list-title); line-height: 1.25; }
+  .acid-post-summary { -webkit-line-clamp: 4; font-size: var(--mobile-list-summary); line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .acid-post-push { display: none; }

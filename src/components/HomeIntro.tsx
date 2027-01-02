@@ -6,6 +6,7 @@ import { AcidActionContent } from "@/components/AcidActionContent";
 import { profile, site } from "@/data/site";
 
 export function HomeIntro() {
+  const aboutLink = <Link href="/about" className="minimal-action-link"><span>More about me</span></Link>;
   return (
     <section className="minimal-home-intro" aria-labelledby="site-title">
       <Link className="minimal-home-portrait" href="/about" aria-label={`About ${profile.name}`}>
@@ -19,9 +20,10 @@ export function HomeIntro() {
       </div>
       <p className="minimal-home-bio">
         {profile.bio}{" "}
-        <Link href="/about" className="minimal-action-link"><span>More about me</span></Link>
+        <span className="intro-about-inline">{aboutLink}</span>
         <span className="minimal-home-site-intro">
           {profile.intro}
+          <span className="intro-about-end"> {aboutLink}</span>
         </span>
       </p>
       <div className="profile-contact" role="group" aria-label="Contact and subscribe">

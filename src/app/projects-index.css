@@ -60,10 +60,11 @@
   .acid-project-slot:hover .acid-project-title-arrow { transform: none; }
 }
 @media (max-width: 700px) {
-  .acid-project-grid { gap: 32px; }
-  .acid-project-card .work-card-copy { padding: 18px 20px 20px; }
-  .acid-project-card .work-card-copy :is(h2, h3) { font-size: clamp(20px, 5.8vw, 27px); }
-  .acid-project-card .work-card-copy p { font-size: 15px; }
+  .acid-project-grid { grid-auto-rows: auto; gap: var(--list-space); }
+  .acid-project-meta { margin-bottom: var(--list-gap); column-gap: 6px; }
+  .acid-project-card .work-card-copy { padding: 16px; }
+  .acid-project-card .work-card-copy :is(h2, h3) { font-size: var(--mobile-list-title); }
+  .acid-project-card .work-card-copy p { margin-block: var(--list-gap); font-size: var(--mobile-list-summary); line-height: 1.5; }
   :root .acid-project-card.work-card-collection .work-card-art img { padding: 36px 42px 24px; }
 }
 /* Whole-card entrance and hover use separate layers; the image keeps its own hover zoom. */
